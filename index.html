@@ -545,6 +545,8 @@ a:hover .media.zoom img,a.media.zoom:hover img{transform:scale(1.045)}
 .tick path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .7s .15s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .note{font-size:13.5px;color:var(--muted);padding:12px 14px;border-radius:10px;background:var(--ice)}
+.cf-err{color:#9b1c1c;background:#fdecec}.cf-err a{color:inherit;font-weight:600}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 @media (max-width:900px){.contact{grid-template-columns:1fr}}
 @media (max-width:560px){.form .send{width:100%}}
 
@@ -1395,12 +1397,13 @@ a:hover .media.zoom img,a.media.zoom:hover img{transform:scale(1.045)}
           </div>
           <div class="fld sel"><select id="cf-topic" name="topic"><option>General question</option><option>Book the mobile arena</option><option>Sponsorship</option><option>Volunteering</option><option>Media</option></select><label for="cf-topic">Topic</label><svg class="chev"><use href="#i-chev"/></svg></div>
           <div class="fld"><textarea id="cf-msg" name="message" rows="5" placeholder=" " required></textarea><label for="cf-msg">Message</label><span class="msg">Please write a short message.</span></div>
+          <div class="hp" aria-hidden="true"><label for="cf-web">Website</label><input id="cf-web" name="website" tabindex="-1" autocomplete="off"></div>
           <button class="btn btn-red btn-lg send" type="submit"><span class="lbl">Send message</span><span class="ar"><svg><use href="#i-ar"/></svg><svg><use href="#i-ar"/></svg></span><span class="spin" aria-hidden="true"></span></button>
-          <p class="note">Preview only: on the live site this form will deliver straight to the project inbox.</p>
+          <p class="note cf-err" role="alert" hidden></p>
           <div class="sent" role="status" aria-live="polite">
             <span class="tick"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <h2>Thanks, it’s in.</h2>
-            <p class="muted">This is a preview, so nothing was sent. On the live site your message goes straight to the project inbox.</p>
+            <p class="muted">Your message went straight to the project inbox, and we’ll reply by email.</p>
             <button class="btn btn-line btn-sm" type="button" id="cfAgain">Write another</button>
           </div>
         </form>
@@ -1638,17 +1641,46 @@ a:hover .media.zoom img,a.media.zoom:hover img{transform:scale(1.045)}
     el.addEventListener('blur',function(){if(el.value)check(el)});
     el.addEventListener('input',function(){if(el.closest('.fld').classList.contains('err'))check(el)});
   });
+  /* token from /api/contact, fetched once someone starts on the form */
+  var tok=null, tokAt=0, tokP=null, errBox=$('.cf-err',f);
+  function getTok(){
+    if(!tokP){
+      tokP=fetch('/api/contact',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){tok=d&&d.token||null;tokAt=Date.now();if(!tok)tokP=null;return tok}).catch(function(){tokP=null;return null});
+    }
+    return tokP;
+  }
+  f.addEventListener('focusin',getTok);
+  function showErr(msg){
+    if(msg){errBox.textContent=msg}
+    else{errBox.innerHTML='Sorry, your message didn’t send. Please email <a href="mailto:michael@wilmingtonarenaproject.com">michael@wilmingtonarenaproject.com</a> or call <a href="tel:+19103191052">(910) 319-1052</a>.'}
+    errBox.hidden=false;
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var bad=$$('[required]',f).filter(function(el){return !check(el)});
     if(bad.length){bad[0].focus();return}
+    errBox.hidden=true;
     var btn=$('.send',f); btn.classList.add('busy'); btn.disabled=true; $('.lbl',btn).textContent='Sending';
-    setTimeout(function(){
-      f.classList.add('done'); btn.classList.remove('busy'); btn.disabled=false; $('.lbl',btn).textContent='Send message';
-      var h=$('.sent h2',f); h.setAttribute('tabindex','-1'); h.focus();
-    },1100);
+    function reset(){btn.classList.remove('busy'); btn.disabled=false; $('.lbl',btn).textContent='Send message'}
+    getTok().then(function(t){
+      if(!t){reset();showErr();return}
+      setTimeout(function(){
+        fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+          name:$('#cf-name').value, email:$('#cf-email').value, topic:$('#cf-topic').value,
+          message:$('#cf-msg').value, website:$('#cf-web').value, token:t
+        })}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {ok:r.ok,d:d}})}).then(function(x){
+          reset();
+          if(x.ok&&x.d.success){
+            f.classList.add('done'); tokP=null; getTok();
+            var h=$('.sent h2',f); h.setAttribute('tabindex','-1'); h.focus();
+          }else{
+            showErr(x.d.error&&x.d.error!=='fallback'?x.d.error:null);
+          }
+        }).catch(function(){reset();showErr()});
+      },Math.max(0,3200-(Date.now()-tokAt)));
+    });
   });
-  $('#cfAgain').addEventListener('click',function(){f.reset();f.classList.remove('done');$$('.fld',f).forEach(function(w){w.classList.remove('err','ok-f')});$('#cf-name').focus()});
+  $('#cfAgain').addEventListener('click',function(){f.reset();f.classList.remove('done');errBox.hidden=true;$$('.fld',f).forEach(function(w){w.classList.remove('err','ok-f')});$('#cf-name').focus()});
 
   /* ---------- cursor ---------- */
   (function(){
