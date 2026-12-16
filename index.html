@@ -19,7 +19,7 @@
   --ice:#F1F4F7; --paper:#FAFBFC; --frost:#E4EAF0;
   --ink:#0A1A36; --ink-2:#33425C; --muted:#5B6981;
   --navy:#0B1C3D; --navy-2:#06122A;
-  --red:#E0362C; --red-d:#B92920; --blue:#2D64B6; --sand:#ECE3D2;
+  --red:#E0362C; --red-d:#B92920; --blue:#2D64B6; --sand:#ECE3D2; --tan:#F7E3C2; --gold:#B39463;
   --rule:rgba(10,26,54,.13); --rule-2:rgba(10,26,54,.22); --rule-l:rgba(255,255,255,.14);
   --r:26px; --r-s:14px;
   --gut:clamp(18px,4.2vw,64px);
@@ -343,6 +343,23 @@ a:hover .media.zoom img,a.media.zoom:hover img{transform:scale(1.045)}
 .crumb i{width:18px;height:1.5px;background:var(--rule-2)}
 @media (max-width:860px){.phead-grid{grid-template-columns:1fr}.phead-grid>*,.phead-grid>.h1{grid-column:1/-1;grid-row:auto}.phead-grid{grid-template-rows:none}.phead .h1{font-size:clamp(3.1rem,14vw,6.4rem)}.ph-media{order:2;justify-self:stretch;width:100%}.ph-text{order:3}.pnum{display:block;font-size:clamp(5.5rem,24vw,9rem);top:0}}
 
+
+/* ---------- NHL STREET league (home) ---------- */
+.league{scroll-margin-top:72px}
+.lg-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.lg-banner{display:block;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px var(--gold),0 40px 80px -50px rgba(10,26,54,.5);transition:transform .7s var(--ease),box-shadow .5s}
+.lg-banner img{width:100%;height:auto;aspect-ratio:2160/1215}
+.lg-banner:hover{transform:translateY(-3px)}
+.lg-copy{display:grid;gap:20px;align-content:start;padding-top:22px;border-top:1.5px solid var(--gold)}
+.lg-copy .h2{font-size:clamp(2.5rem,3.9vw,3.9rem)}
+.lg-sub{font-family:var(--f-s);font-size:clamp(1.45rem,2vw,1.85rem);line-height:1.18;color:var(--ink)}
+.lg-copy .lead{max-width:42ch}
+.lg-pts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:clamp(1rem,1.15vw,1.08rem);line-height:1.45;color:var(--ink);font-weight:550}
+.lg-pts li{position:relative;padding-left:22px}
+.lg-pts li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+@media (max-width:860px){.lg-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.lg-copy .mag,.lg-copy .btn{width:100%}.lg-copy .btn{white-space:normal}}
+
 /* ---------- mobile arena page ---------- */
 .launch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink)}
 .launch>div{padding:30px 28px 8px 0;display:grid;gap:12px;align-content:start;position:relative}
@@ -551,7 +568,7 @@ a:hover .media.zoom img,a.media.zoom:hover img{transform:scale(1.045)}
 @media (max-width:560px){.form .send{width:100%}}
 
 /* ---------- footer ---------- */
-.foot{background:var(--navy-2);color:#fff;padding-top:clamp(72px,9vw,120px);overflow:clip}
+.foot{background:var(--navy-2);color:#fff;padding-top:clamp(72px,9vw,120px);overflow:clip;border-top:3px solid var(--gold)}
 .f-top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
 .f-top img{height:64px;width:auto}
 .f-top p{color:rgba(255,255,255,.62);font-size:15px;max-width:30ch}
@@ -728,6 +745,7 @@ a:hover .media.zoom img,a.media.zoom:hover img{transform:scale(1.045)}
       <img class="lw" src="img/logo-white.png" alt="" width="1000" height="502">
     </a>
     <nav class="nav" aria-label="Main">
+      <a class="nl" href="#nhl-street">NHL Street</a>
       <a class="nl" href="#mobile-arena">Mobile Arena</a>
       <a class="nl" href="#timeline">Timeline</a>
       <a class="nl" href="#about">About</a>
@@ -743,11 +761,12 @@ a:hover .media.zoom img,a.media.zoom:hover img{transform:scale(1.045)}
 <div class="mm" id="mm">
   <nav aria-label="Mobile">
     <a href="#home" style="--i:0">Home</a>
-    <a href="#mobile-arena" style="--i:1">Mobile Arena <small>Book it</small></a>
-    <a href="#timeline" style="--i:2">Timeline</a>
-    <a href="#about" style="--i:3">About</a>
-    <a href="#get-involved" style="--i:4">Get Involved</a>
-    <a href="#contact" style="--i:5">Contact</a>
+    <a href="#nhl-street" style="--i:1">NHL Street <small>Pre-register</small></a>
+    <a href="#mobile-arena" style="--i:2">Mobile Arena <small>Book it</small></a>
+    <a href="#timeline" style="--i:3">Timeline</a>
+    <a href="#about" style="--i:4">About</a>
+    <a href="#get-involved" style="--i:5">Get Involved</a>
+    <a href="#contact" style="--i:6">Contact</a>
   </nav>
   <div class="mm-foot">
     <a class="btn btn-red btn-lg" href="#donate">Donate to the project <span class="ar"><svg><use href="#i-ar"/></svg><svg><use href="#i-ar"/></svg></span></a>
@@ -796,6 +815,28 @@ a:hover .media.zoom img,a.media.zoom:hover img{transform:scale(1.045)}
   </section>
 
   <div class="ticker" aria-hidden="true"><div class="tk-track"><div class="tk-set"><span>Multipurpose arena</span><i></i><span>Mobile Ball Hockey Arena</span><i></i><span>Arena Rising</span><i></i><span>Watch parties</span><i></i><span>Youth programs</span><i></i><span>Founded 2024</span><i></i><span>Cape Fear region</span><i></i></div><div class="tk-set"><span>Multipurpose arena</span><i></i><span>Mobile Ball Hockey Arena</span><i></i><span>Arena Rising</span><i></i><span>Watch parties</span><i></i><span>Youth programs</span><i></i><span>Founded 2024</span><i></i><span>Cape Fear region</span><i></i></div></div></div>
+
+  <section class="sec league" id="nhl-street" aria-labelledby="lg-h">
+    <div class="wrap">
+      <div class="lg-grid">
+        <a class="lg-banner" href="https://docs.google.com/forms/d/e/1FAIpQLSeVBmRcufhHbzHhSj-sBNaGkbMruVQFLe8CPRSdwM8xnA0cuA/viewform" target="_blank" rel="noopener" data-r aria-label="Pre-register for the Cape Fear Ball Hockey League (opens the pre-registration form)">
+          <img src="img/cfbhl-banner.jpg" srcset="img/cfbhl-banner-1080.jpg 1080w, img/cfbhl-banner.jpg 2160w" sizes="(max-width:860px) 94vw, 56vw" alt="Cape Fear Ball Hockey League banner: The Wilmington Arena Project and NHL STREET, ages 6 to 16, spring 2027, no ice needed, all skill levels, with support from the Carolina Hurricanes" width="2160" height="1215" loading="lazy">
+        </a>
+        <div class="lg-copy" data-r>
+          <h2 class="d h2" id="lg-h">Cape Fear Ball Hockey League</h2>
+          <p class="lg-sub">Our inaugural NHL STREET season launches in March 2027!</p>
+          <p class="lead">The Wilmington Arena Project is bringing NHL STREET to the Cape Fear region. With support from the Carolina Hurricanes, we’re making hockey more accessible to local kids and families.</p>
+          <ul class="lg-pts">
+            <li>Ages 6-16, and all skill levels are welcome</li>
+            <li>No ice needed</li>
+            <li>Season starts March 2027, and official registration opens in January</li>
+            <li>Subsidized registration fees available based on need</li>
+          </ul>
+          <div class="actions"><span class="mag"><a class="btn btn-ink btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLSeVBmRcufhHbzHhSj-sBNaGkbMruVQFLe8CPRSdwM8xnA0cuA/viewform" target="_blank" rel="noopener">Pre-register now <span class="ar ne"><svg><use href="#i-ne"/></svg><svg><use href="#i-ne"/></svg></span></a></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="dark stmt" aria-label="Our mission">
     <div class="stmt-mark" aria-hidden="true">
@@ -1417,7 +1458,7 @@ a:hover .media.zoom img,a.media.zoom:hover img{transform:scale(1.045)}
   <div class="wrap">
     <div class="f-top">
       <div style="display:grid;gap:20px;align-content:start;justify-items:start"><img src="img/logo-white.png" alt="The Wilmington Arena Project" width="1000" height="502" loading="lazy"><p>Working toward Wilmington, North Carolina’s first multipurpose arena.</p></div>
-      <div class="f-col"><h4>Explore</h4><a href="#mobile-arena">Mobile Arena</a><a href="#timeline">Timeline</a><a href="#about">About</a><a href="#get-involved">Get Involved</a></div>
+      <div class="f-col"><h4>Explore</h4><a href="#nhl-street">NHL Street</a><a href="#mobile-arena">Mobile Arena</a><a href="#timeline">Timeline</a><a href="#about">About</a><a href="#get-involved">Get Involved</a></div>
       <div class="f-col"><h4>Support</h4><a href="#donate">Donate</a><a href="https://givebutter.com/wilmington-arena-project-mobile-floor-hockey-activation-program-axqpkw" target="_blank" rel="noopener">Givebutter</a><a href="https://gofund.me/559e80782" target="_blank" rel="noopener">GoFundMe</a><a href="https://thesportfund.com/fund/wilmington_arena_project" target="_blank" rel="noopener">Sport Fund</a><a href="https://www.bonfire.com/store/the-wilmington-arena-project-merchandise-shop/" target="_blank" rel="noopener">Merch shop</a></div>
       <div class="f-col"><h4>Contact</h4><span>michael@wilmingtonarenaproject.com</span><span>(910) 319-1052</span><a href="https://www.youtube.com/channel/UCMXsMUkWm6Ts63TWS901gPA" target="_blank" rel="noopener">YouTube</a><a href="#contact">Send a message</a></div>
     </div>
@@ -1454,12 +1495,15 @@ a:hover .media.zoom img,a.media.zoom:hover img{transform:scale(1.045)}
     intro(v,n);
     if(!first) main.focus({preventScroll:true});
   }
+  function toLeague(d){
+    setTimeout(function(){var s=document.getElementById('nhl-street');if(!s)return;var y=s.getBoundingClientRect().top+window.scrollY-72;window.scrollTo({top:y,behavior:reduce?'auto':'smooth'})},d);
+  }
   function go(){
-    var n=routeName(); closeMenu();
-    if(n===current){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
-    if(first||!motion){swap(n);first=false;return}
+    var n=routeName(), lg=location.hash==='#nhl-street'; closeMenu();
+    if(n===current){if(lg)toLeague(0);else window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+    if(first||!motion){swap(n);first=false;if(lg)toLeague(120);return}
     main.classList.add('leaving');
-    setTimeout(function(){swap(n);requestAnimationFrame(function(){main.classList.remove('leaving')})},260);
+    setTimeout(function(){swap(n);requestAnimationFrame(function(){main.classList.remove('leaving')});if(lg)toLeague(80)},260);
   }
 
   /* ---------- intros ---------- */
