@@ -357,8 +357,18 @@ a:hover .media.zoom img,a.media.zoom:hover img{transform:scale(1.045)}
 .lg-pts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:clamp(1rem,1.15vw,1.08rem);line-height:1.45;color:var(--ink);font-weight:550}
 .lg-pts li{position:relative;padding-left:22px}
 .lg-pts li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.g4g{scroll-margin-top:72px}
+.g4g + .league{padding-top:0}
+.g4g-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center}
+.g4g-flyer{display:block;max-width:460px;justify-self:end;width:100%;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px var(--gold),0 40px 80px -50px rgba(10,26,54,.5);transition:transform .7s var(--ease)}
+.g4g-flyer img{width:100%;height:auto;aspect-ratio:1179/1565}
+.g4g-flyer:hover{transform:translateY(-3px)}
+.g4g-when{font-weight:600;color:var(--ink);font-size:clamp(1rem,1.15vw,1.08rem);line-height:1.45}
+.g4g-copy p.body{font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.6;color:var(--ink-2);max-width:56ch;margin:0}
+.g4g-copy .lg-thanks{font-weight:600;color:var(--ink);margin:0}
+@media (max-width:860px){.g4g-grid{grid-template-columns:1fr}.g4g-flyer{order:-1;justify-self:center}}
 @media (max-width:860px){.lg-grid{grid-template-columns:1fr}}
-@media (max-width:560px){.lg-copy .mag,.lg-copy .btn{width:100%}.lg-copy .btn{white-space:normal}}
+@media (max-width:560px){.lg-copy .mag,.lg-copy .btn{width:100%}.g4g-copy .mag,.g4g-copy .btn{width:100%}.lg-copy .btn{white-space:normal}}
 
 /* ---------- mobile arena page ---------- */
 .launch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink)}
@@ -815,6 +825,25 @@ a:hover .media.zoom img,a.media.zoom:hover img{transform:scale(1.045)}
   </section>
 
   <div class="ticker" aria-hidden="true"><div class="tk-track"><div class="tk-set"><span>Multipurpose arena</span><i></i><span>Mobile Ball Hockey Arena</span><i></i><span>Arena Rising</span><i></i><span>Watch parties</span><i></i><span>Youth programs</span><i></i><span>Founded 2024</span><i></i><span>Cape Fear region</span><i></i></div><div class="tk-set"><span>Multipurpose arena</span><i></i><span>Mobile Ball Hockey Arena</span><i></i><span>Arena Rising</span><i></i><span>Watch parties</span><i></i><span>Youth programs</span><i></i><span>Founded 2024</span><i></i><span>Cape Fear region</span><i></i></div></div></div>
+
+  <section class="sec g4g" id="goals-for-good" aria-labelledby="g4g-h">
+    <div class="wrap">
+      <div class="g4g-grid">
+        <div class="lg-copy g4g-copy" data-r>
+          <h2 class="d h2" id="g4g-h">Goals for Good</h2>
+          <p class="lg-sub">Ball Hockey Tournament &amp; Food Drive</p>
+          <p class="g4g-when">Sunday, January 17, 2027 · 11 AM – 5 PM · Empie Park, Wilmington</p>
+          <p class="body">We’re teaming up with Nourish NC, a local nonprofit fighting child hunger, to turn a day of ball hockey into a food drive for families in our community. Kids play free from 11 to 2, followed by an adult 3v3 tournament from 2 to 5 with a cash prize for the winning team. Everyone is encouraged to bring a nonperishable food donation for Nourish NC.</p>
+          <p class="body">The tournament is also a preview of the Cape Fear Ball Hockey League launching in March, and a chance to show what the Wilmington Arena Project is all about. If a mobile pop-up rink can make this kind of impact, imagine what a full-sized arena could do for Wilmington.</p>
+          <p class="lg-thanks">Supported by the Carolina Hurricanes.</p>
+          <div class="actions"><span class="mag"><a class="btn btn-ink btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLScW1ESjwpRBZHiq7YBzy7IKTmg-y7X6ao_hnXcNyHPUVq-YIw/viewform" target="_blank" rel="noopener">Register now <span class="ar ne"><svg><use href="#i-ne"/></svg><svg><use href="#i-ne"/></svg></span></a></span></div>
+        </div>
+        <a class="g4g-flyer" href="https://docs.google.com/forms/d/e/1FAIpQLScW1ESjwpRBZHiq7YBzy7IKTmg-y7X6ao_hnXcNyHPUVq-YIw/viewform" target="_blank" rel="noopener" data-r aria-label="Register for Goals for Good (opens the registration form)">
+          <img src="img/goals-for-good-flyer.jpg" srcset="img/goals-for-good-flyer-800.jpg 800w, img/goals-for-good-flyer.jpg 1179w" sizes="(max-width:860px) 92vw, 460px" alt="Goals for Good flyer: ball hockey tournament and food drive with Nourish NC, supported by the Carolina Hurricanes. Sunday, January 17, 2027, 11 AM to 5 PM at Empie Park, Wilmington. Youth and adult divisions, kids play free." width="1179" height="1565" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
 
   <section class="sec league" id="nhl-street" aria-labelledby="lg-h">
     <div class="wrap">
